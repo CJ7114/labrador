@@ -13,6 +13,16 @@ provider "proxmox" {
 
   # The cluster uses a self-signed TLS certificate.
   insecure = true
+
+  ssh {
+    agent    = true
+    username = "root"
+
+    node {
+      name    = "admin"
+      address = "100.74.235.21"
+    }
+  }
 }
 
 module "alpine_vm" {

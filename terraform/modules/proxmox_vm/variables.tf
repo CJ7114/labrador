@@ -35,7 +35,7 @@ variable "disk_datastore_id" {
 
 variable "disk_file_id" {
   type    = string
-  default = "local:iso/alpine-3.25.0-x86_64-cloudinit-r0.qcow2"
+  default = "local:import/alpine-3.25.0-x86_64-cloudinit-r0.qcow2"
 }
 
 variable "disk_interface" {
