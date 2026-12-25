@@ -15,7 +15,7 @@ variable "vm_id" {
 
 variable "cpu_cores" {
   type    = number
-  default = 2
+  default = 6
 }
 
 variable "cpu_type" {
@@ -25,7 +25,7 @@ variable "cpu_type" {
 
 variable "memory_mb" {
   type    = number
-  default = 2048
+  default = 6144
 }
 
 variable "disk_datastore_id" {
@@ -43,9 +43,20 @@ variable "disk_interface" {
   default = "scsi0"
 }
 
+variable "vm_username" {
+  type = string
+  default = "alphine"
+}
+
+variable "vm_password" {
+  type      = string
+  default = "alphine"
+  sensitive = true
+}
+
 variable "disk_size_gb" {
   type    = number
-  default = 16
+  default = 50
 }
 
 variable "network_bridge" {

@@ -28,6 +28,22 @@ resource "proxmox_virtual_environment_vm" "alpine" {
     size         = var.disk_size_gb
   }
 
+  initialization {
+    datastore_id = var.disk_datastore_id
+
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+    }
+
+    user_account {
+      username = var.vm_username
+      password = var.vm_password
+      ###keys     = var.vm_ssh_public_keys
+    }
+  }
+
   network_device {
     bridge = var.network_bridge
     model  = var.network_model
